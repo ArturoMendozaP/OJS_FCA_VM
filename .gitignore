@@ -1,0 +1,5 @@
+cache/
+cache/t_compile/
+cache/t_cache/
+cache/_db/
+config.inc.php
