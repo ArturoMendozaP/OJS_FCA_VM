@@ -1,0 +1,394 @@
+/**
+ * Sistema Editorial Emprendedores UNAM
+ * CSS basado en diseño Figma
+ * Tema hijo de Bootstrap 3 Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap');
+
+/* ============================================ */
+/*           VARIABLES DE COLORES UNAM           */
+/* ============================================ */
+:root {
+  --primary-color: #C41E3A;        /* Rojo UNAM */
+  --primary-dark: #8B0000;         /* Rojo oscuro */
+  --secondary-color: #000000;      /* Negro navbar */
+  --accent-color: #FFFFFF;         /* Blanco */
+  --text-color: #212529;           /* Texto principal */
+  --text-muted: #6C757D;           /* Texto secundario */
+  --border-color: #E5E7EB;         /* Borde gris */
+  --bg-light: #F8F9FA;             /* Fondo claro */
+  --bg-white: #FFFFFF;             /* Fondo blanco */
+}
+
+/* ============================================ */
+/*              TIPOGRAFÍA                       */
+/* ============================================ */
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text-color);
+  background-color: var(--bg-white);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Lora', serif;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* ============================================ */
+/*           HEADER ROJO UNAM                    */
+/* ============================================ */
+.site-header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 25px 0;
+  border-bottom: none;
+}
+
+.site-header .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header .header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header .logos-circle {
+  display: flex;
+  gap: 10px;
+}
+
+.site-header .logo-circle {
+  width: 65px;
+  height: 65px;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.site-header .journal-title {
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* ============================================ */
+/*           NAVBAR NEGRA                        */
+/* ============================================ */
+.site-navbar {
+  background-color: var(--secondary-color);
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navbar .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-navbar .nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.site-navbar .nav > li {
+  margin: 0;
+}
+
+.site-navbar .nav > li > a {
+  color: white;
+  padding: 18px 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background-color 0.3s;
+  display: block;
+  position: relative;
+}
+
+.site-navbar .nav > li > a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.site-navbar .nav > li.active > a {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* ============================================ */
+/*           CONTENIDO PRINCIPAL                  */
+/* ============================================ */
+.main-content {
+  background-color: var(--bg-white);
+  padding: 40px 0;
+  min-height: 70vh;
+}
+
+.main-content h1 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+/* Tabla de contenidos */
+.toc-section-title {
+  display: block;
+  background-color: var(--bg-light);
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-color);
+  border-left: 4px solid var(--primary-color);
+  margin-bottom: 0;
+  margin-top: 20px;
+}
+
+.toc-article {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toc-article-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-color);
+  line-height: 1.4;
+}
+
+.toc-article-title a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.toc-article-title a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.toc-article-authors {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.toc-article-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.btn-pdf {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 6px 12px;
+  font-size: 12px;
+  text-decoration: none;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.btn-pdf:hover {
+  background-color: var(--primary-dark);
+  color: white;
+  text-decoration: none;
+}
+
+/* ============================================ */
+/*           SIDEBAR DERECHO                     */
+/* ============================================ */
+.sidebar-right .widget {
+  margin-bottom: 30px;
+}
+
+.sidebar-right .widget-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-color);
+  margin: 0 0 10px 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.sidebar-right .convocatoria {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 4px;
+  margin: 20px 0;
+}
+
+.sidebar-right .convocatoria-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sidebar-right .btn-convocatoria {
+  display: inline-block;
+  background-color: white;
+  color: var(--primary-color);
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.sidebar-right .indexed-in {
+  background-color: var(--bg-light);
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.sidebar-right .indexed-in-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 0 0 12px 0;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.sidebar-right .indexed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sidebar-right .indexed-item {
+  background-color: white;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  text-transform: uppercase;
+}
+
+/* ============================================ */
+/*           FOOTER                              */
+/* ============================================ */
+.site-footer {
+  background-color: var(--bg-light);
+  padding: 50px 0 20px;
+  margin-top: 50px;
+  color: var(--text-color);
+}
+
+.site-footer h4 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-color);
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.site-footer p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.site-footer .footer-bottom {
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  margin-top: 30px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ============================================ */
+/*           BOTONES BOOTSTRAP                   */
+/* ============================================ */
+.btn-primary,
+.btn.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover,
+.btn.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: white;
+}
+
+/* ============================================ */
+/*           RESPONSIVE                          */
+/* ============================================ */
+@media (max-width: 768px) {
+  .site-header .journal-title {
+    font-size: 22px;
+  }
+  
+  .site-header .logo-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 11px;
+  }
+  
+  .site-navbar .nav > li > a {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+}
+
+/* ============================================ */
+/*           ACCESIBILIDAD                       */
+/* ============================================ */
+a:focus,
+button:focus,
+input:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
