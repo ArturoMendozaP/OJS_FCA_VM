@@ -1,5 +1,22 @@
+# --- OJS Core ---
 cache/
 cache/t_compile/
 cache/t_cache/
 cache/_db/
 config.inc.php
+public/site/
+public/journals/
+
+# --- Temas y Desarrollo (Lo que causa el 1700%) ---
+plugins/themes/*/node_modules/
+plugins/themes/*/.sass-cache/
+plugins/themes/*/.cache/
+plugins/themes/*/bower_components/
+plugins/themes/*/js/node_modules/
+
+# --- Archivos de Sistema y Temporales ---
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
