@@ -1,34 +1,11 @@
-# Sistema Editorial Emprendedores UNAM
-# Tema hijo de Bootstrap 3 Theme - Versión Figma
-
 name: "emprendedores"
 displayName: "Sistema Editorial Emprendedores UNAM"
+parent: "bootstrap3"
 description: "Tema personalizado basado en Bootstrap 3 - Diseño Figma"
 version: 1.0.0
-dateInstalled: 2026-04-01
-
-# ⭐ HEREDA DE BOOTSTRAP3
-parent: "bootstrap3"
 
 require:
   - "ojs:3.4"
-
-# Colores UNAM (del diseño Figma)
-settings:
-  primaryColor: "#C41E3A"           # Rojo UNAM
-  secondaryColor: "#000000"         # Negro navbar
-  accentColor: "#FFFFFF"            # Blanco
-  textColor: "#212529"              # Texto
-  borderColor: "#E5E7EB"            # Borde
-  backgroundColor: "#FFFFFF"        # Fondo
-  lightBackground: "#F8F9FA"        # Fondo claro
-
-  headingFont: "Lora"
-  bodyFont: "Open Sans"
-
-  siteLogo: "images/logo-emprendedores.png"
-  unamLogo: "images/logo-unam.png"
-  fcaLogo: "images/logo-fca.png"
 
 styles:
   - src: "css/custom.css"
@@ -37,43 +14,3 @@ styles:
 scripts:
   - src: "js/custom.js"
     order: 10
-
-# Contacto (del Figma)
-contact:
-  email: "revista.emprendedores@fca.unam.mx"
-  phone: "+52 (55) 5622 8332"
-  address: "Circuito Exterior s/n, Ciudad Universitaria"
-  city: "Coyoacán, CP 04510, CDMX"
-  country: "México"
-
-editor:
-  name: "Sistema Editorial Emprendedores"
-  affiliation: "UNAM - Facultad de Contaduría y Administración"
-  country: "México"
-
-metadata:
-  issn: "2594-1305"
-  doiPrefix: "10.22201/fcadm"
-  oai:
-    enabled: true
-    baseUrl: "/oai"
-    metadataPrefix: "oai_dc"
-
-locales:
-  - es_MX
-  - en_US
-
-defaultLocale: "es_MX"
-
-features:
-  bootstrap3: true
-  responsive: true
-  wcag: true
-  wcagLevel: "AA"
-
-author: "UNAM - Facultad de Contaduría y Administración"
-homepage: "https://emprendedores.unam.mx"
-license: "GPL v2.0"
-compatibility:
-  - "ojs:3.4.0"
-  - "ojs:3.4.0.5"

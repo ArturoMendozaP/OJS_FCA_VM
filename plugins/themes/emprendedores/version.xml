@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plugin SYSTEM "../../../lib/pkp/dtd/pluginVersion.dtd">
+<plugin version="1.0.0.5" date="2026-05-08">
+    <application>ojs</application>
+    <type>plugins.themes</type>
+    <release>emprendedores</release>
+    <version>1.0.0.5</version>
+    <date>2026-05-08</date>
+    <class>APP\plugins\themes\emprendedores\EmprendedoresThemePlugin</class>
+    <lazy-load>0</lazy-load>
+    <sitewide>1</sitewide>
+</plugin>
