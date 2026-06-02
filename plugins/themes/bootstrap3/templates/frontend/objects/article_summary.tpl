@@ -10,79 +10,77 @@
  * @uses $article Article The article
  * @uses $authorUserGroups Traversible The set of author user groups
  * @uses $hasAccess bool Can this user access galleys for this context? The
- *       context may be an issue or an article
+ *        context may be an issue or an article
  * @uses $showGalleyLinks bool Show galley links to users without access?
  * @uses $hideGalleys bool Hide the article galleys for this article?
  * @uses $primaryGenreIds array List of file genre ids for primary file types
+ *
+ * MODIFICADO DIRECTAMENTE PARA EL LAYOUT DE EMPRENDEDORES UNAM - FCA
  *}
 {assign var=publication value=$article->getCurrentPublication()}
 {assign var=articlePath value=$article->getBestId($currentJournal)}
 {if (!$section.hideAuthor && $article->getHideAuthor() == \APP\submission\Submission::AUTHOR_TOC_DEFAULT) || $article->getHideAuthor() == \APP\submission\Submission::AUTHOR_TOC_SHOW}
-	{assign var="showAuthor" value=true}
+    {assign var="showAuthor" value=true}
 {/if}
 
-<div class="article-summary media">
-	{if $publication->getLocalizedData('coverImage')}
-		{assign var="coverImage" value=$publication->getLocalizedData('coverImage')}
-		<div class="cover media-left">
-			<a href="{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath}{else}{url page="article" op="view" path=$articlePath}{/if}" class="file">
-				<img class="media-object" src="{$publication->getLocalizedCoverImageUrl($currentContext->getId())|escape}" alt="{$coverImage.altText|escape|default:''}">
-			</a>
-		</div>
-	{/if}
+<div class="articulo-item">
+    
+    <!-- Título del Artículo -->
+    <h4>
+        <a href="{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath}{else}{url page="article" op="view" path=$articlePath}{/if}">
+            {$article->getLocalizedTitle()|strip_unsafe_html}
+        </a>
+        {if $article->getLocalizedSubtitle()}
+            <span class="subtitle" style="display:block; font-size: 0.85em; font-weight: 500; color: var(--color-text-muted); margin-top: 0.25rem;">
+                {$article->getLocalizedSubtitle()|escape}
+            </span>
+        {/if}
+    </h4>
 
-	<div class="media-body">
-		<h3 class="media-heading">
-            <a href="{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath}{else}{url page="article" op="view" path=$articlePath}{/if}">
-				{$article->getLocalizedTitle()|strip_unsafe_html}
-				{if $article->getLocalizedSubtitle()}
-					<p>
-						<small>{$article->getLocalizedSubtitle()|escape}</small>
-					</p>
-				{/if}
-			</a>
-		</h3>
+    <!-- Autores del Artículo -->
+    {if $showAuthor}
+        <p class="autores">
+            {$article->getCurrentPublication()->getAuthorString($authorUserGroups)|escape}
+        </p>
+    {/if}
 
-		{if $showAuthor || $article->getPages()}
+    <!-- Contenedor de Acciones y Descargas -->
+    <div class="articulo-actions">
+        
+        <!-- Número de páginas del artículo -->
+        {if $article->getPages()}
+            <span class="paginas">{$article->getPages()|escape}</span>
+        {/if}
 
-			{if $showAuthor}
-				<div class="meta">
-					{if $showAuthor}
-						<div class="authors">
-							{$article->getCurrentPublication()->getAuthorString($authorUserGroups)|escape}
-						</div>
-					{/if}
-				</div>
-			{/if}
+        <!-- Renderizado de Botones de Descarga (PDF / XML / HTML) -->
+        {if !$hideGalleys && $article->getGalleys()}
+            {foreach from=$article->getGalleys() item=galley}
+                {if $primaryGenreIds}
+                    {assign var="file" value=$galley->getFile()}
+                    {if !$galley->getRemoteUrl() && !($file && in_array($file->getGenreId(), $primaryGenreIds))}
+                        {continue}
+                    {/if}
+                {/if}
+                
+                {assign var="hasArticleAccess" value=$hasAccess}
+                {if $currentContext->getSetting('publishingMode') == \APP\journal\Journal::PUBLISHING_MODE_OPEN || $publication->getData('accessStatus') == \APP\submission\Submission::ARTICLE_ACCESS_OPEN}
+                    {assign var="hasArticleAccess" value=1}
+                {/if}
 
-			{* Page numbers for this article *}
-			{if $article->getPages()}
-				<p class="pages">
-					{$article->getPages()|escape}
-				</p>
-			{/if}
+                <!-- Identificación del tipo de archivo para aplicar la clase correspondiente de tu Figma -->
+                {assign var="galleyLabel" value=$galley->getGalleyLabel()|escape}
+                <a href="{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath|to_array:$galley->getBestGalleyId()}{else}{url page="article" op="view" path=$articlePath|to_array:$galley->getBestGalleyId()}{/if}" 
+                   class="{if $galley->isPdfGalley() || $galleyLabel|lower == 'pdf'}btn-pdf{else}btn-xml{/if}">
+                    
+                    {if $galley->isPdfGalley() || $galleyLabel|lower == 'pdf'}
+                        <i class="bi bi-file-earmark-text"></i> PDF
+                    {else}
+                        <i class="bi bi-download"></i> {$galleyLabel}
+                    {/if}
+                </a>
+            {/foreach}
+        {/if}
+    </div>
 
-		{/if}
-
-		{if !$hideGalleys && $article->getGalleys()}
-			<div class="btn-group" role="group">
-				{foreach from=$article->getGalleys() item=galley}
-					{if $primaryGenreIds}
-						{assign var="file" value=$galley->getFile()}
-						{if !$galley->getRemoteUrl() && !($file && in_array($file->getGenreId(), $primaryGenreIds))}
-							{continue}
-						{/if}
-					{/if}
-					{assign var=publication value=$article->getCurrentPublication()}
-					{assign var="hasArticleAccess" value=$hasAccess}
-					{if $currentContext->getSetting('publishingMode') == \APP\journal\Journal::PUBLISHING_MODE_OPEN || $publication->getData('accessStatus') == \APP\submission\Submission::ARTICLE_ACCESS_OPEN}
-						{assign var="hasArticleAccess" value=1}
-					{/if}
-					{include file="frontend/objects/galley_link.tpl" parent=$article hasAccess=$hasArticleAccess}
-				{/foreach}
-			</div>
-		{/if}
-	</div>
-
-	{call_hook name="Templates::Issue::Issue::Article"}
-</div><!-- .article-summary -->
+    {call_hook name="Templates::Issue::Issue::Article"}
+</div>
